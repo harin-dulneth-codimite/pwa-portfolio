@@ -122,9 +122,16 @@ export default function About() {
               Engineer at Codimite. I enjoy working with a team to solve complex problems and ship reliable products.
             </p>
             <div className="mt-6">
-              <a href="/Harin_Dulneth.pdf" download="Harin_Dulneth_CV.pdf" className={HEADER_BUTTON_ON_DARK}>
-                <Download className="h-4 w-4" />
+              <a href="/Harin_Dulneth.pdf" download="Harin_Dulneth_CV.pdf" className={`group ${HEADER_BUTTON_ON_DARK}`}>
                 Download my CV
+                {/* The download arrow drops in on hover (or keyboard focus): the slot opens, then the arrow
+                    slides down into it. -ml-2 cancels the button's gap while the slot is closed */}
+                <span
+                  aria-hidden
+                  className="-ml-2 flex w-0 overflow-hidden transition-[width,margin] duration-300 ease-out group-hover:ml-0 group-hover:w-4 group-focus-visible:ml-0 group-focus-visible:w-4 motion-reduce:transition-none"
+                >
+                  <Download className="h-4 w-4 shrink-0 -translate-y-2 opacity-0 transition duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-hover:delay-75 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none" />
+                </span>
               </a>
             </div>
           </div>

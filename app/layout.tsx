@@ -20,13 +20,14 @@ export const metadata: Metadata = {
   formatDetection: {
     telephone: false,
   },
+  // Site icon "H.": a black tile with a white H and a period in the headline's gradient
   icons: {
     icon: [
-      { url: "/favicon/favicon-96x96.png", sizes: "96x96", type: "image/png" },
-      { url: "/favicon/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon/harin-mark-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/favicon/harin-mark.svg", type: "image/svg+xml" },
     ],
-    shortcut: "/favicon/favicon.ico",
-    apple: "/favicon/apple-touch-icon.png",
+    shortcut: "/favicon/harin-mark.ico",
+    apple: "/favicon/harin-mark-apple-180.png",
   }
 };
 

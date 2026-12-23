@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import { ArrowUp, ArrowUpRight, Check, Copy } from "lucide-react";
 import { SECTION_X } from "../components/ui/section-heading";
-import { CHIP_GRADIENT } from "../components/ui/navbar";
 
 // Scalloped "cookie" outline used as a decorative shape in the feedback card
 const COOKIE_PATH = "M370.6 190.0L369.0 199.4L364.4 208.3L357.9 216.6L350.5 224.1L343.7 231.2L338.4 238.2L335.2 245.7L334.2 254.2L334.6 263.7L335.5 274.0L335.7 284.6L334.2 294.7L330.2 303.6L323.8 310.4L315.1 315.1L305.0 317.7L294.5 319.0L284.4 319.9L275.4 321.5L267.7 324.6L261.2 329.7L255.3 336.7L249.5 345.0L243.1 353.5L235.8 360.9L227.4 366.1L218.2 368.2L208.6 367.2L199.1 363.5L190.0 358.0L181.5 352.1L173.5 346.9L165.7 343.6L157.6 342.6L148.8 343.7L139.3 346.1L129.1 348.7L118.7 350.2L108.6 349.7L99.7 346.4L92.4 340.3L86.9 331.9L83.0 322.1L80.2 312.0L77.5 302.5L74.1 294.4L69.1 287.9L62.3 282.8L53.9 278.4L44.5 274.0L35.2 268.9L27.2 262.5L21.5 254.7L18.8 245.6L19.1 235.8L21.9 225.7L26.0 216.0L30.3 206.8L33.4 198.2L34.6 190.0L33.4 181.8L30.3 173.2L26.0 164.0L21.9 154.3L19.1 144.2L18.8 134.4L21.5 125.3L27.2 117.5L35.2 111.1L44.5 106.0L53.9 101.6L62.3 97.2L69.1 92.1L74.1 85.6L77.5 77.5L80.2 68.0L83.0 57.9L86.9 48.1L92.4 39.7L99.7 33.6L108.6 30.3L118.7 29.8L129.1 31.3L139.3 33.9L148.8 36.3L157.6 37.4L165.7 36.4L173.5 33.1L181.5 27.9L190.0 22.0L199.1 16.5L208.6 12.8L218.2 11.8L227.4 13.9L235.8 19.1L243.1 26.5L249.5 35.0L255.3 43.3L261.2 50.3L267.7 55.4L275.4 58.5L284.4 60.1L294.5 61.0L305.0 62.3L315.1 64.9L323.8 69.6L330.2 76.4L334.2 85.3L335.7 95.4L335.5 106.0L334.6 116.3L334.2 125.8L335.2 134.3L338.4 141.8L343.7 148.8L350.5 155.9L357.9 163.4L364.4 171.7L369.0 180.6Z";
@@ -214,7 +213,7 @@ export default function FooterPage() {
       </div>
 
       {/* Footer: closing call to action with a business card, link columns, and a bottom bar */}
-      <footer className={`relative w-full border-t border-black/[0.06] bg-[#F4F9FF] pt-16 pb-24 md:pt-20 lg:pt-[120px] ${SECTION_X}`}>
+      <footer className={`relative w-full bg-[#F4F9FF] pt-16 pb-24 md:pt-20 lg:pt-[120px] ${SECTION_X}`}>
         <div className="mx-auto max-w-[1296px]">
           {/* Call to action */}
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-20">
@@ -231,15 +230,14 @@ export default function FooterPage() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   href={`mailto:${EMAIL}`}
-                  className="inline-flex h-[52px] items-center gap-3 rounded-[14px] bg-black px-6 text-base text-white transition-colors hover:bg-[#3C4043]"
+                  className="inline-flex h-[52px] items-center rounded-full bg-black px-6 text-base text-white transition-colors hover:bg-[#3C4043]"
                 >
-                  <span aria-hidden className="h-4 w-3 shrink-0 rounded-[3px]" style={{ background: CHIP_GRADIENT }} />
                   Email me
                 </a>
                 <button
                   type="button"
                   onClick={copyEmail}
-                  className="inline-flex h-[52px] items-center gap-2.5 rounded-[14px] border border-black/15 px-5 text-base text-black transition-colors hover:bg-black/[0.04]"
+                  className="inline-flex h-[52px] items-center gap-2.5 rounded-full border border-black/15 px-6 text-base text-black transition-colors hover:bg-black/[0.04]"
                 >
                   {copied ? <Check className="h-[18px] w-[18px]" aria-hidden /> : <Copy className="h-[18px] w-[18px]" aria-hidden />}
                   <span aria-live="polite">{copied ? "Email copied" : EMAIL}</span>

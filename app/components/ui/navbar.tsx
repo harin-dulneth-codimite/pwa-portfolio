@@ -19,10 +19,6 @@ const NAV_ITEMS = [
 const GITHUB = "https://github.com/HarinDulneth";
 const LINKEDIN = "https://www.linkedin.com/in/harin-dulneth-1b8455352/";
 
-/** Small tile on the CTA, coloured like the reference's: pale cyan and lavender fading into dark indigo */
-export const CHIP_GRADIENT =
-  "linear-gradient(90deg, rgba(16, 12, 70, 0) 15%, rgba(16, 12, 70, 0.92) 95%), linear-gradient(180deg, #8FE6F7, #E7D6EA)";
-
 function scrollToId(id: string) {
   if (id === "home") window.scrollTo({ top: 0, behavior: "smooth" });
   else document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -44,7 +40,7 @@ function LinkedInIcon() {
   );
 }
 
-/** Black rounded CTA with the small gradient tile, as on the reference */
+/** Black rounded CTA */
 function ContactButton({ className = "", onClick }: { className?: string; onClick?: () => void }) {
   return (
     <a
@@ -54,9 +50,8 @@ function ContactButton({ className = "", onClick }: { className?: string; onClic
         scrollToId("footer");
         onClick?.();
       }}
-      className={`h-[52px] items-center justify-center gap-3 rounded-[14px] bg-black px-6 text-base text-white transition-colors hover:bg-[#3C4043] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${className}`}
+      className={`h-[52px] items-center justify-center rounded-full bg-black px-6 text-base text-white transition-colors hover:bg-[#3C4043] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${className}`}
     >
-      <span aria-hidden className="h-4 w-3 shrink-0 rounded-[3px]" style={{ background: CHIP_GRADIENT }} />
       Get in touch
     </a>
   );
